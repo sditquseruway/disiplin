@@ -25,6 +25,7 @@
         .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        @media (max-width: 640px) { [id^="nav-"] { flex-direction:column; gap:4px; font-size:11px; min-width:0; } }
         .modal-overlay { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(4px); }
     </style>
 </head>
@@ -32,7 +33,7 @@
 <header class="pt-8 pb-5 text-center px-4 relative z-10">
     <div class="absolute top-4 right-4">
         <button onclick="openInstallModal()" class="bg-white border border-emerald-100 text-emerald-700 shadow-sm px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 hover:bg-emerald-50 transition-all">
-            <i class="ph ph-download-simple text-sm"></i> Unduh App
+            <i aria-hidden="true" class="ph ph-download-simple text-sm"></i> Unduh App
         </button>
     </div>
     <div class="inline-block relative mt-4">
@@ -45,13 +46,14 @@
 <div class="max-w-3xl mx-auto px-4 mb-6 relative z-10 sticky top-4">
     <div class="flex rounded-2xl bg-white p-1.5 shadow-sm border border-slate-200 backdrop-blur-md bg-white/90">
         <button onclick="switchTab('catat')" id="nav-catat" class="flex-1 py-3 text-sm font-bold rounded-xl bg-emerald-600 text-white shadow-md transition-all duration-300 flex items-center justify-center gap-2 transform active:scale-95">
-            <i class="ph ph-user-focus text-lg"></i> Catat
+            <i aria-hidden="true" class="ph ph-user-focus text-lg"></i> Catat
         </button>
         <button onclick="switchTab('laporan')" id="nav-laporan" class="flex-1 py-3 text-sm font-bold rounded-xl text-slate-500 hover:bg-emerald-50 hover:text-emerald-700 transition-all duration-300 flex items-center justify-center gap-2 transform active:scale-95">
-            <i class="ph ph-files text-lg"></i> Laporan
+            <i aria-hidden="true" class="ph ph-files text-lg"></i> Laporan
         </button>
+        <button onclick="switchTab('dashboard')" id="nav-dashboard" class="flex-1 py-3 text-sm font-bold rounded-xl text-slate-500 hover:bg-emerald-50 hover:text-emerald-700 flex items-center justify-center gap-2"><i aria-hidden="true" class="ph ph-chart-bar text-lg"></i> Dashboard</button>
         <button onclick="switchTab('pengaturan')" id="nav-pengaturan" class="flex-1 py-3 text-sm font-bold rounded-xl text-slate-500 hover:bg-emerald-50 hover:text-emerald-700 transition-all duration-300 flex items-center justify-center gap-2 transform active:scale-95">
-            <i class="ph ph-gear-six text-lg"></i> Seting
+            <i aria-hidden="true" class="ph ph-gear-six text-lg"></i> Seting
         </button>
     </div>
 </div>
@@ -64,10 +66,10 @@
         <div class="glass-card rounded-2xl p-5">
             <label class="block text-xs font-bold text-slate-700 mb-2 uppercase tracking-wide">Pencarian Cepat</label>
             <div class="relative">
-                <i class="ph ph-magnifying-glass absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400 text-lg"></i>
+                <i aria-hidden="true" class="ph ph-magnifying-glass absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400 text-lg"></i>
                 <input type="text" id="search-input" autocomplete="off" class="w-full pl-11 pr-10 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all text-sm font-semibold text-slate-800 placeholder-slate-400" placeholder="Ketik nama santri...">
                 <button id="clear-search" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-red-500 hidden p-1">
-                    <i class="ph ph-x-circle text-xl"></i>
+                    <i aria-hidden="true" class="ph ph-x-circle text-xl"></i>
                 </button>
             </div>
             <div class="relative">
@@ -87,12 +89,12 @@
                 <div class="relative shrink-0 cursor-pointer group" onclick="openPhotoModal(document.getElementById('sel-foto').src)">
                     <img id="sel-foto" src="" alt="Foto Santri" class="w-20 h-20 rounded-xl object-cover border-2 border-white/50 bg-white shadow-lg group-hover:opacity-90 transition-opacity">
                     <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/30 rounded-xl">
-                        <i class="ph ph-magnifying-glass-plus text-white text-xl"></i>
+                        <i aria-hidden="true" class="ph ph-magnifying-glass-plus text-white text-xl"></i>
                     </div>
                 </div>
                 <div class="flex-1 min-w-0">
                     <h3 class="text-[10px] font-bold text-emerald-200 uppercase tracking-widest mb-1 flex items-center gap-1">
-                        <i class="ph ph-identification-card"></i> Profil Santri
+                        <i aria-hidden="true" class="ph ph-identification-card"></i> Profil Santri
                     </h3>
                     <div id="sel-nama" class="text-lg font-extrabold leading-tight truncate uppercase">NAMA SANTRI</div>
                 </div>
@@ -132,7 +134,7 @@
                     </div>
                 </div>
                 <button id="btn-save" class="w-full mt-4 bg-emerald-600 hover:bg-emerald-700 text-white py-3.5 rounded-xl font-bold shadow-lg shadow-emerald-200 transition-all duration-200 active:scale-95 flex justify-center items-center gap-2">
-                    <i class="ph ph-paper-plane-tilt text-xl"></i> Konfirmasi & Kirim
+                    <i aria-hidden="true" class="ph ph-paper-plane-tilt text-xl"></i> Konfirmasi & Kirim
                 </button>
             </div>
         </div>
@@ -146,17 +148,17 @@
                         <p id="laporan-tanggal" class="text-xs text-slate-500 font-medium"></p>
                     </div>
                     <button onclick="fetchLatenessHistory(true)" class="bg-blue-50 border border-blue-200 text-blue-700 px-3 py-1.5 rounded-lg flex items-center justify-center gap-1.5 font-extrabold shadow-sm text-xs hover:bg-blue-100 transition-colors active:scale-95">
-                        <i class="ph ph-arrows-clockwise text-base" id="refresh-icon"></i> Refresh Data
+                        <i aria-hidden="true" class="ph ph-arrows-clockwise text-base" id="refresh-icon"></i> Refresh Data
                     </button>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
                     <div class="relative">
-                        <i class="ph ph-magnifying-glass absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400"></i>
-                        <input type="text" id="report-search" placeholder="Cari nama santri..." class="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold outline-none focus:border-emerald-500 transition-colors">
+                        <i aria-hidden="true" class="ph ph-magnifying-glass absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400"></i>
+                        <input type="text" id="report-search" aria-label="Cari nama santri" placeholder="Cari nama santri..." class="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold outline-none focus:border-emerald-500 transition-colors">
                     </div>
                     <div class="flex gap-2">
-                        <select id="report-filter-type" class="flex-1 px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold outline-none focus:border-emerald-500 cursor-pointer">
+                        <select id="report-filter-type" aria-label="Filter" class="flex-1 px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold outline-none focus:border-emerald-500 cursor-pointer">
                             <option value="today">Hari Ini</option>
                             <option value="all">Semua Data</option>
                             <option value="date">Pilih Tanggal...</option>
@@ -180,21 +182,33 @@
                     </tbody>
                 </table>
             </div>
-            <div id="load-more-wrap" class="hidden mb-4">
-                <button id="btn-load-more" class="w-full bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 py-3 rounded-xl font-bold text-sm transition-all active:scale-95 flex justify-center items-center gap-2">
-                    <i class="ph ph-caret-double-down text-lg"></i> Tampilkan lebih banyak
-                </button>
-                <p id="load-more-info" class="text-[11px] text-slate-400 text-center mt-2 font-semibold"></p>
+            <div class="mb-4 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-3"><label>Siswa per halaman <select id="report-size" aria-label="Jumlah per halaman laporan" class="border rounded-lg p-2"></select></label><p id="report-info"></p></div>
+              <div class="flex items-center justify-center gap-2 mt-3"><button id="report-prev" class="border rounded-lg p-2 disabled:opacity-40">Sebelumnya</button><select id="report-page" aria-label="Halaman laporan" class="border rounded-lg p-2 min-w-0"></select><button id="report-next" class="border rounded-lg p-2 disabled:opacity-40">Berikutnya</button></div>
             </div>
+            <button id="btn-pdf" class="w-full mb-2 bg-emerald-700 text-white rounded-xl py-3 font-bold disabled:opacity-40">Siapkan Laporan PDF</button>
+            <p class="text-center text-xs text-slate-500 mb-4">PDF memuat seluruh hasil filter, termasuk kelas, wali kelas, tanggal, jam, menit, dan akumulasi.</p>
             <button id="btn-copy-wa" class="w-full bg-[#25D366] hover:bg-[#1ebd5a] text-white py-3.5 rounded-xl font-bold shadow-lg shadow-green-200 transition-all duration-200 active:scale-95 flex justify-center items-center gap-2">
-                <i class="ph ph-whatsapp-logo text-2xl"></i> Salin Format WA (Hari Ini)
+                <i aria-hidden="true" class="ph ph-whatsapp-logo text-2xl"></i> Salin Format WA (Hari Ini)
             </button>
         </div>
+    </section>
+    <section id="tab-dashboard" class="hidden space-y-4">
+      <div><h2 class="text-xl font-extrabold">Dashboard Keterlambatan</h2><p class="mt-1 text-xs text-slate-500">Seluruh riwayat. Grafik menampilkan 14 tanggal pencatatan terakhir.</p></div>
+      <div id="dashboard-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+      <div class="glass-card rounded-2xl p-5"><h3 class="font-bold mb-4">Grafik keterlambatan per tanggal</h3><div id="dashboard-chart" class="space-y-2" role="img" aria-label="Grafik jumlah catatan terlambat per tanggal"></div></div>
+      <div class="glass-card rounded-2xl p-5"><h3 class="font-bold">Paling sering terlambat</h3><p class="text-xs text-slate-500 mt-1 mb-3">10 teratas berdasarkan jumlah catatan; jika sama, total menit terbesar didahulukan.</p><div id="dashboard-ranking"></div></div>
+      <div class="glass-card rounded-2xl p-5"><h3 class="font-bold mb-3">Data semua siswa</h3>
+        <input id="dashboard-search" aria-label="Cari siswa Dashboard" placeholder="Cari nama siswa..." class="w-full rounded-xl border bg-slate-50 px-3 py-2.5 mb-3 text-sm">
+        <div class="overflow-x-auto border rounded-xl"><table class="w-full text-left text-xs"><thead class="bg-slate-100"><tr><th class="p-3">No</th><th class="p-3">Nama siswa</th><th class="p-3">Kelas SD / wali</th><th class="p-3">Tahfizh / wali</th><th class="p-3">Terlambat</th></tr></thead><tbody id="dashboard-students"></tbody></table></div>
+        <div class="flex flex-wrap justify-between items-center gap-3 mt-4 text-xs"><label>Siswa per halaman <select id="dashboard-size" aria-label="Jumlah per halaman siswa" class="border rounded-lg p-2"></select></label><p id="dashboard-info"></p></div>
+        <div class="flex justify-center items-center gap-2 mt-3 text-xs"><button id="dashboard-prev" class="border rounded-lg p-2 disabled:opacity-40">Sebelumnya</button><select id="dashboard-page" aria-label="Halaman siswa" class="border rounded-lg p-2 min-w-0"></select><button id="dashboard-next" class="border rounded-lg p-2 disabled:opacity-40">Berikutnya</button></div>
+      </div>
     </section>
     <section id="tab-pengaturan" class="hidden space-y-4">
         <div class="glass-card rounded-2xl p-5">
             <h2 class="text-base font-extrabold text-slate-800 border-b border-slate-100 pb-3 mb-4 flex items-center gap-2">
-                <i class="ph ph-gear-six text-emerald-600 text-xl"></i> Pengaturan Aplikasi
+                <i aria-hidden="true" class="ph ph-gear-six text-emerald-600 text-xl"></i> Pengaturan Aplikasi
             </h2>
             <div class="space-y-5">
                 <div>
@@ -210,7 +224,7 @@
                     <p class="text-[11px] text-slate-500 mt-2 leading-relaxed">Waktu terlambat otomatis dikalkulasi dari jam ini.</p>
                 </div>
                 <button id="btn-save-settings" class="w-full bg-slate-800 hover:bg-slate-900 text-white py-3.5 rounded-xl font-bold shadow-lg transition-all duration-200 active:scale-95 flex justify-center items-center gap-2">
-                    <i class="ph ph-floppy-disk text-xl"></i> Simpan Pengaturan
+                    <i aria-hidden="true" class="ph ph-floppy-disk text-xl"></i> Simpan Pengaturan
                 </button>
             </div>
         </div>
@@ -219,7 +233,7 @@
 <div id="photo-modal" class="fixed inset-0 z-[100] hidden items-center justify-center modal-overlay opacity-0 transition-opacity duration-300">
     <div class="relative w-11/12 max-w-sm mx-auto flex flex-col items-center">
         <button onclick="closePhotoModal()" class="absolute -top-12 right-0 text-white hover:text-red-400 bg-slate-800/50 rounded-full p-2 transition-colors">
-            <i class="ph ph-x text-2xl"></i>
+            <i aria-hidden="true" class="ph ph-x text-2xl"></i>
         </button>
         <img id="zoomed-photo" src="" class="w-full h-auto rounded-2xl shadow-2xl border-4 border-white object-contain bg-slate-200 max-h-[70vh]">
     </div>
@@ -228,15 +242,15 @@
     <div class="bg-white rounded-3xl w-full max-w-sm p-6 shadow-2xl transform translate-y-10 transition-transform duration-300" id="install-card">
         <div class="text-center mb-5">
             <div class="w-16 h-16 bg-emerald-100 rounded-2xl flex items-center justify-center mx-auto mb-3 text-emerald-600">
-                <i class="ph ph-download-simple text-3xl"></i>
+                <i aria-hidden="true" class="ph ph-download-simple text-3xl"></i>
             </div>
             <h3 class="text-lg font-extrabold text-slate-800">Unduh Aplikasi</h3>
             <p class="text-xs text-slate-500 mt-1 font-medium">Pasang di layar utama HP agar cepat diakses.</p>
         </div>
         <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm space-y-3 font-medium text-slate-700">
-            <p class="flex gap-3"><i class="ph ph-device-mobile text-emerald-600 text-lg"></i> <b>Android (Chrome):</b><br>Klik ikon titik 3, lalu pilih "Tambahkan ke Layar Utama".</p>
+            <p class="flex gap-3"><i aria-hidden="true" class="ph ph-device-mobile text-emerald-600 text-lg"></i> <b>Android (Chrome):</b><br>Klik ikon titik 3, lalu pilih "Tambahkan ke Layar Utama".</p>
             <hr class="border-slate-200">
-            <p class="flex gap-3"><i class="ph ph-apple-logo text-slate-800 text-lg"></i> <b>iPhone (Safari):</b><br>Klik ikon Share di bawah, pilih "Add to Home Screen".</p>
+            <p class="flex gap-3"><i aria-hidden="true" class="ph ph-apple-logo text-slate-800 text-lg"></i> <b>iPhone (Safari):</b><br>Klik ikon Share di bawah, pilih "Add to Home Screen".</p>
         </div>
         <button onclick="closeInstallModal()" class="w-full mt-5 bg-slate-800 text-white py-3 rounded-xl font-bold active:scale-95 transition-transform">Saya Mengerti</button>
     </div>
@@ -244,7 +258,7 @@
 <div id="confirm-delete-modal" class="fixed inset-0 z-[200] hidden items-center justify-center modal-overlay opacity-0 transition-opacity duration-300 p-4">
     <div class="bg-white rounded-3xl w-full max-w-sm p-6 shadow-2xl text-center transform scale-95 transition-transform duration-300" id="confirm-delete-card">
         <div class="w-16 h-16 bg-red-100 rounded-2xl flex items-center justify-center mx-auto mb-3 text-red-600">
-            <i class="ph ph-trash text-3xl"></i>
+            <i aria-hidden="true" class="ph ph-trash text-3xl"></i>
         </div>
         <h3 class="text-lg font-extrabold text-slate-800">Hapus Data Ini?</h3>
         <p class="text-xs text-slate-500 mt-1 font-medium mb-5">Data keterlambatan ini akan dihapus HANYA UNTUK anak ini pada tanggal ini.</p>
@@ -255,9 +269,13 @@
     </div>
 </div>
 <div id="toast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-slate-800 text-white px-5 py-3 rounded-xl shadow-2xl transition-all duration-300 translate-y-24 opacity-0 z-[150] flex items-center gap-3 font-semibold text-sm whitespace-nowrap border border-slate-700">
-    <i class="ph ph-info text-xl" id="toast-icon"></i>
+    <i aria-hidden="true" class="ph ph-info text-xl" id="toast-icon"></i>
     <span id="toast-msg">Pesan...</span>
 </div>
+<script>(()=>{var m=(t,...e)=>{for(let n of e){let r=t[n];if(r&&r.trim())return r.trim()}return"-"};function x(t){for(let e of Object.values(t)){if(typeof e!=="string")continue;let n=e.match(/src=["']?([^"'\s>]+)/i);if(n?.[1])return n[1];if(e.startsWith("http")&&/\.(jpe?g|gif|png|webp)/i.test(e))return e}return""}function h(t){let e=m(t,"Nama Siswa","NAMA SISWA");if(e==="-")return null;return{nama:e,key:e.toLowerCase(),kelasSd:m(t,"KELAS SD","KELAS_SD"),waliSd:m(t,"WALI KELAS SD","WALI_KELAS_SD"),kelasTahfizh:m(t,"ROMBEL TAHFIZH","ROMBEL_TAHFIZH"),waliTahfizh:m(t,"WALI KELAS TAHFIZH","WALI_KELAS_TAHFIZH"),foto:x(t)}}function f(t){let e=new Map;for(let n of t){if(!n.nama)continue;let r=n.nama.toLowerCase();e.set(r,(e.get(r)??0)+1)}return e}function d(t){return Array.from({length:Math.max(4,Math.ceil(t/10))},(e,n)=>(n+1)*10)}function b(t,e,n=30){let r=Number.isFinite(n)?Math.max(10,Math.floor(n/10)*10):30,s=Math.max(1,Math.ceil(t.length/r)),o=Math.max(1,Math.min(s,Math.floor(e)||1)),l=(o-1)*r;return{rows:t.slice(l,l+r),page:o,pages:s,offset:l,size:r}}function S(t,e){let n=new Map,r=new Map,s=0;for(let i of e){let a=i.nama.toLowerCase(),u=Math.max(0,Number(i.menit_terlambat)||0);s+=u;let g=n.get(a)??{nama:i.nama,count:0,minutes:0};g.count+=1,g.minutes+=u,n.set(a,g);let p=i.tanggal.slice(0,10);r.set(p,(r.get(p)??0)+1)}let o=[...n.values()].sort((i,a)=>a.count-i.count||a.minutes-i.minutes||i.nama.localeCompare(a.nama)),l=(i)=>i.split("/").reverse().join("-"),c=[...r].sort(([i],[a])=>l(i).localeCompare(l(a))).map(([i,a])=>({date:i,count:a}));return{total:e.length,minutes:s,unique:n.size,ranking:o,daily:c,students:t.map((i)=>({...i,count:n.get(i.key)?.count??0,minutes:n.get(i.key)?.minutes??0}))}}function k(t,e,n,r,s,o){let l=f(r),c=n.reduce((a,u)=>a+(Number(u.menit_terlambat)||0),0);t.setFontSize(17),t.setTextColor(5,100,75),t.text("LAPORAN KETERLAMBATAN SANTRI",14,17),t.setFontSize(10),t.setTextColor(45,55,65),t.text("SD International Tahfizh Quran",14,24),t.text(t.splitTextToSize(`Periode / filter: ${s}`,265),14,31),t.text(`Jam masuk: ${o} WIB | ${n.length} catatan | ${new Set(n.map((a)=>a.nama.toLowerCase())).size} siswa | Total: ${c} menit`,14,44),t.setFontSize(8),t.text("Akumulasi = jumlah catatan siswa pada seluruh riwayat. PDF mencakup semua hasil filter, bukan hanya halaman layar.",14,51),e(t,{startY:56,margin:{top:16,bottom:16,left:14,right:14},head:[["No","Nama siswa","Tanggal / jam","Kelas SD / wali","Tahfizh / wali","Terlambat","Akumulasi"]],body:n.map((a,u)=>[String(u+1),a.nama,a.tanggal,`${a.kelas_sd}
+${a.wali_sd}`,`${a.kelas_tahfizh}
+${a.wali_tahfizh}`,`${a.menit_terlambat} menit`,`${l.get(a.nama.toLowerCase())??0} kali`]),styles:{fontSize:8,cellPadding:3,overflow:"linebreak"},headStyles:{fillColor:[5,120,85]},alternateRowStyles:{fillColor:[244,248,247]},columnStyles:{0:{cellWidth:12},1:{cellWidth:47},2:{cellWidth:34},3:{cellWidth:56},4:{cellWidth:56},5:{cellWidth:31},6:{cellWidth:33}},rowPageBreak:"avoid"});let i=t.getNumberOfPages();for(let a=1;a<=i;a++)t.setPage(a),t.setFontSize(8),t.setTextColor(90,100,110),t.text(`Santri Disiplin | Halaman ${a} / ${i}`,14,202);return t}async function L(t,e){let n=new File([t],e,{type:"application/pdf"});if(matchMedia("(pointer: coarse)").matches&&navigator.canShare?.({files:[n]}))try{await navigator.share({files:[n],title:e});return}catch(o){if(o.name==="AbortError")return}let r=URL.createObjectURL(t),s=document.createElement("a");s.href=r,s.download=e,document.body.appendChild(s),s.click(),s.remove(),setTimeout(()=>URL.revokeObjectURL(r),30000)}globalThis.SantriReports={pageSizes:d,paginate:b,buildDashboard:S,toStudent:h,fillReportPdf:k,deliverPdf:L};})();
+</script>
 <script>
     // ===== KONFIGURASI =====
     const csvMasterUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTj9NDKstrj0d9JH7PSMGc4X9ZP1JEarvqoXhF2BZcesqs52oW_jYNKd_fI832uYg/pub?gid=1632329455&single=true&output=csv";
@@ -279,7 +297,9 @@
     let recordToDelete = null;
     let fallbackTimer;
     let accumulation = new Map(); // nama (huruf kecil) -> jumlah kali terlambat
-    let visibleCount = PAGE_SIZE;
+    let reportPage = 1, reportSize = PAGE_SIZE;
+    let dashboardPage = 1, dashboardSize = PAGE_SIZE, dashboardStats = null;
+    let reportPdf = null, dashboardTimer;
     let currentRows = [];
     let searchTimer = null;
 
@@ -340,6 +360,8 @@
 
     // ===== AKUMULASI: dihitung SEKALI, bukan per baris =====
     function buildAccumulation() {
+        dashboardStats = null;
+        if (!document.getElementById('tab-dashboard').classList.contains('hidden')) renderDashboard();
         accumulation = new Map();
         for (const r of allLatenessRecords) {
             const key = String(r.nama || '').toLowerCase();
@@ -481,8 +503,16 @@
             });
         }
 
-        const btnMore = document.getElementById('btn-load-more');
-        if (btnMore) btnMore.addEventListener('click', () => renderTable(false));
+        document.getElementById('report-size').addEventListener('change', e => { reportSize = Number(e.target.value); reportPage = 1; renderTable(false); });
+        document.getElementById('report-page').addEventListener('change', e => { reportPage = Number(e.target.value); renderTable(false); });
+        document.getElementById('report-prev').addEventListener('click', () => { reportPage--; renderTable(false); });
+        document.getElementById('report-next').addEventListener('click', () => { reportPage++; renderTable(false); });
+        document.getElementById('btn-pdf').addEventListener('click', downloadReportPdf);
+        document.getElementById('dashboard-search').addEventListener('input', () => { clearTimeout(dashboardTimer); dashboardTimer = setTimeout(() => { dashboardPage = 1; renderDashboard(); }, SEARCH_DELAY); });
+        document.getElementById('dashboard-size').addEventListener('change', e => { dashboardSize = Number(e.target.value); dashboardPage = 1; renderDashboard(); });
+        document.getElementById('dashboard-page').addEventListener('change', e => { dashboardPage = Number(e.target.value); renderDashboard(); });
+        document.getElementById('dashboard-prev').addEventListener('click', () => { dashboardPage--; renderDashboard(); });
+        document.getElementById('dashboard-next').addEventListener('click', () => { dashboardPage++; renderDashboard(); });
 
         const btnSave = document.getElementById('btn-save');
         if (btnSave) btnSave.addEventListener('click', saveLatenessRecord);
@@ -496,7 +526,7 @@
                 const h = document.getElementById('set-h').value;
                 const m = document.getElementById('set-m').value;
                 jamMasukSetting = `${h}:${m}`;
-                localStorage.setItem(LS_JAM, jamMasukSetting);
+                localStorage.setItem(LS_JAM, jamMasukSetting); reportPdf = null; renderTable(false);
                 window.showToast('Pengaturan Waktu Tersimpan!');
             });
         }
@@ -560,7 +590,8 @@
             download: true, header: true, skipEmptyLines: true,
             complete: function (results) {
                 if (results.data && results.data.length > 0) {
-                    studentsData = results.data;
+                    studentsData = results.data; dashboardStats = null;
+                    if (!document.getElementById('tab-dashboard').classList.contains('hidden')) renderDashboard();
                     try { localStorage.setItem(LS_MASTER, JSON.stringify(studentsData)); } catch (e) { }
                     showMain();
                 } else if (studentsData.length === 0) {
@@ -605,7 +636,7 @@
         if (loader) {
             loader.innerHTML = `
                 <div class="text-red-500 text-center bg-red-50 p-6 rounded-2xl border border-red-200">
-                    <i class="ph ph-warning-octagon text-5xl mb-2"></i><p class="font-bold mb-1">Koneksi Gagal</p>
+                    <i aria-hidden="true" class="ph ph-warning-octagon text-5xl mb-2"></i><p class="font-bold mb-1">Koneksi Gagal</p>
                     <p class="text-xs font-medium mb-4">${esc(msg)}</p>
                     <button onclick="location.reload()" class="bg-red-600 hover:bg-red-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-md">Muat Ulang Halaman</button>
                 </div>`;
@@ -614,11 +645,11 @@
 
     // ===== TAB =====
     function switchTab(tabId) {
-        ['tab-catat', 'tab-laporan', 'tab-pengaturan'].forEach(id => {
+        ['tab-catat', 'tab-laporan', 'tab-dashboard', 'tab-pengaturan'].forEach(id => {
             const el = document.getElementById(id);
             if (el) el.classList.add('hidden');
         });
-        ['nav-catat', 'nav-laporan', 'nav-pengaturan'].forEach(id => {
+        ['nav-catat', 'nav-laporan', 'nav-dashboard', 'nav-pengaturan'].forEach(id => {
             const navEl = document.getElementById(id);
             if (navEl) navEl.className = "flex-1 py-3 text-sm font-bold rounded-xl text-slate-500 hover:bg-emerald-50 hover:text-emerald-700 transition-all duration-300 flex items-center justify-center gap-2 transform active:scale-95";
         });
@@ -628,7 +659,8 @@
         if (activeTab) activeTab.classList.remove('hidden');
         if (activeNav) activeNav.className = "flex-1 py-3 text-sm font-bold rounded-xl bg-emerald-600 text-white shadow-md transition-all duration-300 flex items-center justify-center gap-2 transform active:scale-95";
 
-        if (tabId === 'laporan') renderTable();
+        if (tabId === 'laporan') renderTable(false);
+        if (tabId === 'dashboard') renderDashboard();
     }
 
     // ===== PILIH SANTRI =====
@@ -751,7 +783,8 @@
     function renderTable(reset = true) {
         const tbody = document.getElementById('report-tbody');
         if (!tbody) return;
-        if (reset) visibleCount = PAGE_SIZE;
+        if (reset) { reportPage = 1; reportPdf = null; }
+        if (reset) {
 
         const searchTerm = (document.getElementById('report-search')?.value || '').toLowerCase().trim();
         const filterType = document.getElementById('report-filter-type')?.value || 'today';
@@ -778,20 +811,26 @@
         }
 
         currentRows = filteredData.slice().sort((a, b) => b.menit_terlambat - a.menit_terlambat);
+        }
+        const p = SantriReports.paginate(currentRows, reportPage, reportSize);
+        reportPage = p.page;
+        updatePagination('report', currentRows.length, p);
+        const pdfBtn = document.getElementById('btn-pdf');
+        pdfBtn.disabled = !currentRows.length;
+        pdfBtn.textContent = reportPdf ? 'Unduh Laporan PDF' : 'Siapkan Laporan PDF';
 
         if (currentRows.length === 0) {
             tbody.innerHTML = `<tr><td colspan="5" class="py-12 text-center text-slate-400 font-bold bg-slate-50/50">Belum ada rekam data keterlambatan.</td></tr>`;
-            updateLoadMore(0);
             return;
         }
 
-        const slice = currentRows.slice(0, visibleCount);
+        const slice = p.rows;
         tbody.innerHTML = slice.map((rec, idx) => {
             const totalAkumulasi = getAkumulasiCount(rec.nama);
             const tglBagus = rec.tanggal.length > 10 ? rec.tanggal.replace(' ', ' | ') : rec.tanggal;
             return `
                 <tr class="hover:bg-emerald-50 transition-colors">
-                    <td class="py-3 px-3 text-center font-extrabold text-slate-400 text-xs">${idx + 1}.</td>
+                    <td class="py-3 px-3 text-center font-extrabold text-slate-400 text-xs">${p.offset + idx + 1}.</td>
                     <td class="py-3 px-3">
                         <div class="font-extrabold text-slate-800 text-xs truncate max-w-[150px] uppercase">${esc(rec.nama)}</div>
                         <div class="text-[9px] font-semibold text-slate-500 mt-0.5">
@@ -804,26 +843,62 @@
                     </td>
                     <td class="py-3 px-3 text-center font-bold text-emerald-600 text-[10px]">${totalAkumulasi} Kali</td>
                     <td class="py-3 px-3 text-center">
-                        <button data-del="${idx}" class="text-red-400 hover:text-red-600 bg-red-50 hover:bg-red-100 p-2 rounded-lg transition-colors shadow-sm">
-                            <i class="ph ph-trash text-lg"></i>
+                        <button data-del="${p.offset + idx}" class="text-red-400 hover:text-red-600 bg-red-50 hover:bg-red-100 p-2 rounded-lg transition-colors shadow-sm">
+                            <i aria-hidden="true" class="ph ph-trash text-lg"></i>
                         </button>
                     </td>
                 </tr>`;
         }).join('');
 
-        updateLoadMore(currentRows.length);
+
     }
 
-    function updateLoadMore(total) {
-        const wrap = document.getElementById('load-more-wrap');
-        const info = document.getElementById('load-more-info');
-        if (!wrap) return;
-        if (total > visibleCount) {
-            wrap.classList.remove('hidden');
-            if (info) info.textContent = `Menampilkan ${visibleCount} dari ${total} data`;
-        } else {
-            wrap.classList.add('hidden');
-        }
+    function updatePagination(prefix, total, p) {
+        const size = document.getElementById(prefix + '-size');
+        const options = [...new Set([...SantriReports.pageSizes(total), p.size])].sort((a,b) => a-b);
+        size.innerHTML = options.map(n => `<option value="${n}">${n}</option>`).join(''); size.value = p.size;
+        const select = document.getElementById(prefix + '-page');
+        select.innerHTML = Array.from({length:p.pages}, (_,i) => `<option value="${i+1}">Halaman ${i+1} / ${p.pages}</option>`).join(''); select.value = p.page;
+        document.getElementById(prefix + '-prev').disabled = p.page === 1;
+        document.getElementById(prefix + '-next').disabled = p.page === p.pages;
+        document.getElementById(prefix + '-info').textContent = `Menampilkan ${total ? p.offset + 1 : 0}–${p.offset + p.rows.length} dari ${total} data`;
+    }
+
+    function renderDashboard() {
+        if (!dashboardStats) dashboardStats = SantriReports.buildDashboard(studentsData.map(SantriReports.toStudent).filter(Boolean), allLatenessRecords);
+        const d = dashboardStats;
+        document.getElementById('dashboard-summary').innerHTML = [[d.students.length, 'Seluruh siswa'], [d.total, 'Catatan terlambat'], [d.unique, 'Siswa pernah terlambat'], [d.minutes, 'Total menit terlambat']].map(([n,label]) => `<div class="glass-card rounded-2xl p-4"><p class="text-2xl font-extrabold text-emerald-700">${n}</p><p class="mt-1 text-xs text-slate-500">${label}</p></div>`).join('');
+        const daily = d.daily.slice(-14), maximum = Math.max(1,...daily.map(x=>x.count));
+        document.getElementById('dashboard-chart').innerHTML = daily.length ? daily.map(x => `<div class="grid grid-cols-[80px_minmax(0,1fr)_35px] items-center gap-2 text-xs"><span>${esc(x.date)}</span><div class="h-5 rounded bg-slate-100"><div class="h-5 rounded bg-emerald-600" style="width:${x.count/maximum*100}%"></div></div><b class="text-right">${x.count}</b></div>`).join('') : '<p class="text-sm text-slate-500">Belum ada data untuk grafik.</p>';
+        document.getElementById('dashboard-ranking').innerHTML = d.ranking.length ? d.ranking.slice(0,10).map((x,i) => `<div class="flex justify-between gap-3 border-b py-3 text-sm"><span class="min-w-0 break-words"><b class="text-emerald-700 mr-2">${i+1}.</b>${esc(x.nama)}</span><span class="shrink-0 text-right"><b>${x.count} kali</b><br><span class="text-xs text-slate-500">${x.minutes} menit</span></span></div>`).join('') : '<p class="text-sm text-slate-500">Belum ada riwayat keterlambatan.</p>';
+        const q = document.getElementById('dashboard-search').value.toLowerCase().trim();
+        const filtered = d.students.filter(x => x.key.includes(q));
+        const p = SantriReports.paginate(filtered, dashboardPage, dashboardSize); dashboardPage = p.page;
+        document.getElementById('dashboard-students').innerHTML = p.rows.map((x,i) => `<tr class="border-t"><td class="p-3">${p.offset+i+1}</td><td class="p-3 font-bold min-w-36">${esc(x.nama)}</td><td class="p-3 min-w-32">${esc(x.kelasSd)}<br>${esc(x.waliSd)}</td><td class="p-3 min-w-32">${esc(x.kelasTahfizh)}<br>${esc(x.waliTahfizh)}</td><td class="p-3 whitespace-nowrap">${x.count} kali<br>${x.minutes} menit</td></tr>`).join('') || '<tr><td colspan="5" class="p-8 text-center text-slate-500">Siswa tidak ditemukan.</td></tr>';
+        updatePagination('dashboard', filtered.length, p);
+    }
+
+    function loadPdfScript(src) {
+        return new Promise((resolve, reject) => {
+            const script = document.createElement('script'); script.src = src;
+            script.onload = resolve; script.onerror = () => { script.remove(); reject(new Error('PDF gagal dimuat')); };
+            document.head.appendChild(script);
+        });
+    }
+    async function downloadReportPdf() {
+        if (!currentRows.length) return;
+        const btn = document.getElementById('btn-pdf');
+        if (reportPdf) { await SantriReports.deliverPdf(reportPdf, 'laporan-keterlambatan.pdf').catch(() => showToast('Unduhan gagal. Coba kembali.', 'error')); return; }
+        btn.disabled = true; btn.textContent = 'Menyiapkan PDF...';
+        const rows = currentRows, jam = jamMasukSetting, period = document.getElementById('laporan-tanggal').textContent + (document.getElementById('report-search').value ? ' | Nama: ' + document.getElementById('report-search').value : '');
+        try {
+            if (!window.jspdf) await loadPdfScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js');
+            if (!window.jspdf.jsPDF.API.autoTable) await loadPdfScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/5.0.2/jspdf.plugin.autotable.min.js');
+            const doc = new window.jspdf.jsPDF({orientation:'landscape',format:'a4'});
+            const blob = SantriReports.fillReportPdf(doc, (doc,opts) => doc.autoTable(opts), rows, allLatenessRecords, period, jam).output('blob');
+            if (rows === currentRows && jam === jamMasukSetting) reportPdf = blob;
+        } catch (e) { showToast('PDF gagal disiapkan. Periksa koneksi lalu coba lagi.', 'error'); }
+        finally { btn.disabled = !currentRows.length; btn.textContent = reportPdf ? 'Unduh Laporan PDF' : 'Siapkan Laporan PDF'; }
     }
 
     // ===== SALIN WA =====
