@@ -4,15 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>SANTRI DISIPLIN</title>
+    <meta name="description" content="Sistem Pencatatan Keterlambatan SD International Tahfizh Quran">
     <link id="manifest-placeholder" rel="manifest">
     <meta name="theme-color" content="#10b981">
     <link rel="apple-touch-icon" href="https://iili.io/fFA80TF.md.png">
-    
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
-    
+
     <style>
         body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
         .glass-card {
@@ -28,7 +29,6 @@
     </style>
 </head>
 <body class="bg-slate-50 min-h-screen text-slate-800 pb-24 relative overflow-x-hidden selection:bg-emerald-200">
-
 <header class="pt-8 pb-5 text-center px-4 relative z-10">
     <div class="absolute top-4 right-4">
         <button onclick="openInstallModal()" class="bg-white border border-emerald-100 text-emerald-700 shadow-sm px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 hover:bg-emerald-50 transition-all">
@@ -42,7 +42,6 @@
     <h1 class="text-2xl font-extrabold text-emerald-900 tracking-tight">SANTRI DISIPLIN</h1>
     <p class="text-xs text-slate-500 mt-1.5 font-medium px-4">Sistem Pencatatan Keterlambatan SD International Tahfizh Quran</p>
 </header>
-
 <div class="max-w-3xl mx-auto px-4 mb-6 relative z-10 sticky top-4">
     <div class="flex rounded-2xl bg-white p-1.5 shadow-sm border border-slate-200 backdrop-blur-md bg-white/90">
         <button onclick="switchTab('catat')" id="nav-catat" class="flex-1 py-3 text-sm font-bold rounded-xl bg-emerald-600 text-white shadow-md transition-all duration-300 flex items-center justify-center gap-2 transform active:scale-95">
@@ -56,12 +55,10 @@
         </button>
     </div>
 </div>
-
 <div id="loading-indicator" class="flex flex-col items-center justify-center p-12 space-y-4 max-w-3xl mx-auto">
    <div class="animate-spin rounded-full h-10 w-10 border-b-4 border-emerald-600"></div>
    <p class="text-slate-500 text-xs font-semibold animate-pulse">Menghubungkan ke Database...</p>
 </div>
-
 <main id="main-content" class="max-w-3xl mx-auto px-4 hidden relative z-10">
     <section id="tab-catat" class="space-y-4">
         <div class="glass-card rounded-2xl p-5">
@@ -78,7 +75,6 @@
                 </div>
             </div>
         </div>
-
         <div id="selected-student-card" class="glass-card rounded-2xl overflow-hidden hidden transform transition-all duration-300 relative border-2 border-emerald-100">
             <div id="saving-overlay" class="absolute inset-0 bg-white/95 backdrop-blur-md z-50 hidden flex-col items-center justify-center p-6 text-center rounded-2xl">
                 <div class="w-full max-w-[200px] bg-slate-200 rounded-full h-3 mb-3 overflow-hidden shadow-inner">
@@ -87,7 +83,6 @@
                 <p class="font-extrabold text-emerald-800 text-3xl mb-1" id="progress-text">0%</p>
                 <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest animate-pulse">Menyimpan & Menghitung Akumulasi...</p>
             </div>
-
             <div class="bg-gradient-to-br from-emerald-600 to-teal-800 p-5 flex items-center gap-4 text-white">
                 <div class="relative shrink-0 cursor-pointer group" onclick="openPhotoModal(document.getElementById('sel-foto').src)">
                     <img id="sel-foto" src="" alt="Foto Santri" class="w-20 h-20 rounded-xl object-cover border-2 border-white/50 bg-white shadow-lg group-hover:opacity-90 transition-opacity">
@@ -102,7 +97,7 @@
                     <div id="sel-nama" class="text-lg font-extrabold leading-tight truncate uppercase">NAMA SANTRI</div>
                 </div>
             </div>
-            
+
             <div class="p-5 space-y-4">
                 <div class="grid grid-cols-2 gap-3">
                     <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
@@ -116,7 +111,6 @@
                         <div class="text-[11px] font-medium text-emerald-600 mt-0.5 truncate" id="sel-wali-tahfizh">-</div>
                     </div>
                 </div>
-
                 <div class="border-t border-slate-100 pt-4 mt-4">
                     <h3 class="text-xs font-bold text-slate-700 mb-3 uppercase tracking-wide">Pencatatan Waktu (Format 24 Jam)</h3>
                     <div class="grid grid-cols-2 gap-4 items-end">
@@ -137,14 +131,12 @@
                         </div>
                     </div>
                 </div>
-
                 <button id="btn-save" class="w-full mt-4 bg-emerald-600 hover:bg-emerald-700 text-white py-3.5 rounded-xl font-bold shadow-lg shadow-emerald-200 transition-all duration-200 active:scale-95 flex justify-center items-center gap-2">
                     <i class="ph ph-paper-plane-tilt text-xl"></i> Konfirmasi & Kirim
                 </button>
             </div>
         </div>
     </section>
-
     <section id="tab-laporan" class="hidden space-y-4">
         <div class="glass-card rounded-2xl p-5">
             <div class="flex flex-col gap-3 mb-4 border-b border-slate-100 pb-4">
@@ -157,7 +149,7 @@
                         <i class="ph ph-arrows-clockwise text-base" id="refresh-icon"></i> Refresh Data
                     </button>
                 </div>
-                
+
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
                     <div class="relative">
                         <i class="ph ph-magnifying-glass absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400"></i>
@@ -173,7 +165,6 @@
                     </div>
                 </div>
             </div>
-
             <div class="overflow-x-auto custom-scrollbar border border-slate-200 rounded-xl mb-4">
                 <table class="w-full text-left whitespace-nowrap">
                     <thead class="bg-slate-100 text-slate-600 text-[10px] uppercase font-extrabold tracking-wider border-b border-slate-200">
@@ -189,13 +180,17 @@
                     </tbody>
                 </table>
             </div>
-
+            <div id="load-more-wrap" class="hidden mb-4">
+                <button id="btn-load-more" class="w-full bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 py-3 rounded-xl font-bold text-sm transition-all active:scale-95 flex justify-center items-center gap-2">
+                    <i class="ph ph-caret-double-down text-lg"></i> Tampilkan lebih banyak
+                </button>
+                <p id="load-more-info" class="text-[11px] text-slate-400 text-center mt-2 font-semibold"></p>
+            </div>
             <button id="btn-copy-wa" class="w-full bg-[#25D366] hover:bg-[#1ebd5a] text-white py-3.5 rounded-xl font-bold shadow-lg shadow-green-200 transition-all duration-200 active:scale-95 flex justify-center items-center gap-2">
                 <i class="ph ph-whatsapp-logo text-2xl"></i> Salin Format WA (Hari Ini)
             </button>
         </div>
     </section>
-
     <section id="tab-pengaturan" class="hidden space-y-4">
         <div class="glass-card rounded-2xl p-5">
             <h2 class="text-base font-extrabold text-slate-800 border-b border-slate-100 pb-3 mb-4 flex items-center gap-2">
@@ -221,7 +216,6 @@
         </div>
     </section>
 </main>
-
 <div id="photo-modal" class="fixed inset-0 z-[100] hidden items-center justify-center modal-overlay opacity-0 transition-opacity duration-300">
     <div class="relative w-11/12 max-w-sm mx-auto flex flex-col items-center">
         <button onclick="closePhotoModal()" class="absolute -top-12 right-0 text-white hover:text-red-400 bg-slate-800/50 rounded-full p-2 transition-colors">
@@ -230,7 +224,6 @@
         <img id="zoomed-photo" src="" class="w-full h-auto rounded-2xl shadow-2xl border-4 border-white object-contain bg-slate-200 max-h-[70vh]">
     </div>
 </div>
-
 <div id="install-modal" class="fixed inset-0 z-[100] hidden items-end sm:items-center justify-center modal-overlay opacity-0 transition-opacity duration-300 p-4">
     <div class="bg-white rounded-3xl w-full max-w-sm p-6 shadow-2xl transform translate-y-10 transition-transform duration-300" id="install-card">
         <div class="text-center mb-5">
@@ -248,7 +241,6 @@
         <button onclick="closeInstallModal()" class="w-full mt-5 bg-slate-800 text-white py-3 rounded-xl font-bold active:scale-95 transition-transform">Saya Mengerti</button>
     </div>
 </div>
-
 <div id="confirm-delete-modal" class="fixed inset-0 z-[200] hidden items-center justify-center modal-overlay opacity-0 transition-opacity duration-300 p-4">
     <div class="bg-white rounded-3xl w-full max-w-sm p-6 shadow-2xl text-center transform scale-95 transition-transform duration-300" id="confirm-delete-card">
         <div class="w-16 h-16 bg-red-100 rounded-2xl flex items-center justify-center mx-auto mb-3 text-red-600">
@@ -262,61 +254,64 @@
         </div>
     </div>
 </div>
-
 <div id="toast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-slate-800 text-white px-5 py-3 rounded-xl shadow-2xl transition-all duration-300 translate-y-24 opacity-0 z-[150] flex items-center gap-3 font-semibold text-sm whitespace-nowrap border border-slate-700">
     <i class="ph ph-info text-xl" id="toast-icon"></i>
     <span id="toast-msg">Pesan...</span>
 </div>
-
 <script>
-    // URL MASTER DAN EXECUTABLE GOOGLE SCRIPT
+    // ===== KONFIGURASI =====
     const csvMasterUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTj9NDKstrj0d9JH7PSMGc4X9ZP1JEarvqoXhF2BZcesqs52oW_jYNKd_fI832uYg/pub?gid=1632329455&single=true&output=csv";
     const gasExecUrl = "https://script.google.com/macros/s/AKfycbzA6znVpXox-MYW1ZyHKuGSqdSB5mungMT-TxHLsBZol4cM1x-Z0BqByTDnu3GtlrTR/exec";
 
+    const LS_JAM = 'santri_jamMasuk';
+    const LS_REC = 'santri_local_records';
+    const LS_MASTER = 'santri_master_cache';
+
+    const PAGE_SIZE = 30;      // baris tabel yang tampil duluan
+    const SEARCH_LIMIT = 8;    // maksimal hasil pencarian nama
+    const SEARCH_DELAY = 120;  // jeda ketik (ms) supaya tidak menghitung tiap huruf
+
+    // ===== STATE =====
     let studentsData = [];
     let allLatenessRecords = [];
     let selectedStudent = null;
-    let jamMasukSetting = localStorage.getItem('santri_jamMasuk') || '07:30';
+    let jamMasukSetting = localStorage.getItem(LS_JAM) || '07:30';
     let recordToDelete = null;
     let fallbackTimer;
+    let accumulation = new Map(); // nama (huruf kecil) -> jumlah kali terlambat
+    let visibleCount = PAGE_SIZE;
+    let currentRows = [];
+    let searchTimer = null;
 
-    // Toast Global Function
-    window.showToast = function(message, type = 'success') {
-        const toast = document.getElementById('toast'); 
+    // ===== UTIL =====
+    window.showToast = function (message, type = 'success') {
+        const toast = document.getElementById('toast');
         const icon = document.getElementById('toast-icon');
         const msgEl = document.getElementById('toast-msg');
-        if(!toast || !icon || !msgEl) return;
-        
+        if (!toast || !icon || !msgEl) return;
+
         msgEl.textContent = message;
-        if (type === 'error') { 
-            toast.classList.replace('bg-slate-800', 'bg-red-600'); 
-            icon.className = "ph ph-warning-circle text-xl"; 
-        } else { 
-            toast.classList.replace('bg-red-600', 'bg-slate-800'); 
-            icon.className = "ph ph-check-circle text-emerald-400 text-xl"; 
+        if (type === 'error') {
+            toast.classList.replace('bg-slate-800', 'bg-red-600');
+            icon.className = "ph ph-warning-circle text-xl";
+        } else {
+            toast.classList.replace('bg-red-600', 'bg-slate-800');
+            icon.className = "ph ph-check-circle text-emerald-400 text-xl";
         }
         toast.classList.remove('translate-y-24', 'opacity-0');
         clearTimeout(fallbackTimer);
         fallbackTimer = setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 3500);
     };
 
-    try {
-        const pwaManifest = {
-          "name": "Santri Disiplin", "short_name": "Disiplin", "start_url": ".", "display": "standalone",
-          "background_color": "#f8fafc", "theme_color": "#10b981",
-          "icons": [{"src": "https://iili.io/fFA80TF.md.png", "sizes": "512x512", "type": "image/png"}]
-        };
-        const blob = new Blob([JSON.stringify(pwaManifest)], {type: 'application/json'});
-        document.getElementById('manifest-placeholder').setAttribute('href', URL.createObjectURL(blob));
-    } catch(err) { console.log("PWA Manifest diblokir keamanan Sandbox (Aman diabaikan)."); }
+    function esc(str) {
+        return String(str == null ? '' : str)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
 
-    function initTimeDropdowns() {
-        const hOpts = Array.from({length: 24}, (_, i) => `<option value="${String(i).padStart(2,'0')}">${String(i).padStart(2,'0')}</option>`).join('');
-        const mOpts = Array.from({length: 60}, (_, i) => `<option value="${String(i).padStart(2,'0')}">${String(i).padStart(2,'0')}</option>`).join('');
-        const setH = document.getElementById('set-h');
-        const setM = document.getElementById('set-m');
-        if(setH) setH.innerHTML = hOpts;
-        if(setM) setM.innerHTML = mOpts;
+    function toTitleCase(str) {
+        if (!str) return '-';
+        return String(str).toLowerCase().split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
     }
 
     const getFormattedDateId = () => {
@@ -328,85 +323,121 @@
 
     const getFormattedDateOnly = () => {
         const d = new Date();
-        return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+        return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
     };
 
-    function toTitleCase(str) {
-        if(!str) return '-';
-        return str.toLowerCase().split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+    const avatarUrl = (name) => `https://ui-avatars.com/api/?name=${encodeURIComponent(name || 'S')}&background=10b981&color=fff&bold=true`;
+
+    function extractPhotoUrl(studentObject, fallbackName) {
+        for (const val of Object.values(studentObject)) {
+            if (typeof val !== 'string') continue;
+            const srcMatch = val.match(/src=["']?([^"'\s>]+)/i);
+            if (srcMatch && srcMatch[1]) return srcMatch[1];
+            if (val.startsWith('http') && val.match(/\.(jpeg|jpg|gif|png)/i)) return val;
+        }
+        return avatarUrl(fallbackName);
     }
 
-    // Fungsi Ekstraktor Foto Super Cerdas 
-    function extractPhotoUrl(studentObject, fallbackName) {
-        let finalUrl = '';
-        const valuesToScan = Object.values(studentObject);
-        
-        for (let val of valuesToScan) {
-            if (typeof val !== 'string') continue;
-            // Deteksi link di dalam atribut SRC HTML
-            const srcMatch = val.match(/src=["']?([^"'\s>]+)/i);
-            if (srcMatch && srcMatch[1]) {
-                finalUrl = srcMatch[1]; 
-                break;
-            }
-            // Deteksi link URL langsung
-            if (val.startsWith('http') && val.match(/\.(jpeg|jpg|gif|png)/i)) {
-                finalUrl = val; 
-                break;
-            }
+    // ===== AKUMULASI: dihitung SEKALI, bukan per baris =====
+    function buildAccumulation() {
+        accumulation = new Map();
+        for (const r of allLatenessRecords) {
+            const key = String(r.nama || '').toLowerCase();
+            accumulation.set(key, (accumulation.get(key) || 0) + 1);
         }
-        
-        // Jika tetap kosong, gunakan Logo Inisial Otomatis
-        if (!finalUrl) {
-            finalUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(fallbackName || 'S')}&background=10b981&color=fff&bold=true`;
-        }
-        return finalUrl;
     }
+    function getAkumulasiCount(nama) {
+        return accumulation.get(String(nama || '').toLowerCase()) || 1;
+    }
+
+    // ===== INIT =====
+    function initTimeDropdowns() {
+        const hOpts = Array.from({ length: 24 }, (_, i) => `<option value="${String(i).padStart(2, '0')}">${String(i).padStart(2, '0')}</option>`).join('');
+        const mOpts = Array.from({ length: 60 }, (_, i) => `<option value="${String(i).padStart(2, '0')}">${String(i).padStart(2, '0')}</option>`).join('');
+        const setH = document.getElementById('set-h');
+        const setM = document.getElementById('set-m');
+        if (setH) setH.innerHTML = hOpts;
+        if (setM) setM.innerHTML = mOpts;
+    }
+
+    try {
+        const pwaManifest = {
+            "name": "Santri Disiplin", "short_name": "Disiplin", "start_url": ".", "display": "standalone",
+            "background_color": "#f8fafc", "theme_color": "#10b981",
+            "icons": [{ "src": "https://iili.io/fFA80TF.md.png", "sizes": "512x512", "type": "image/png" }]
+        };
+        const blob = new Blob([JSON.stringify(pwaManifest)], { type: 'application/json' });
+        document.getElementById('manifest-placeholder').setAttribute('href', URL.createObjectURL(blob));
+    } catch (err) { console.log("PWA Manifest diblokir keamanan Sandbox (Aman diabaikan)."); }
 
     document.addEventListener('DOMContentLoaded', () => {
         initTimeDropdowns();
         const [h, m] = jamMasukSetting.split(':');
         const setH = document.getElementById('set-h');
         const setM = document.getElementById('set-m');
-        if(setH) setH.value = h || '07';
-        if(setM) setM.value = m || '30';
-        
-        const lapTgl = document.getElementById('laporan-tanggal');
-        if(lapTgl) lapTgl.textContent = getFormattedDateId();
-        
-        // Cek Cache Lokal agar tidak kedip
-        const cachedLocal = localStorage.getItem('santri_local_records');
-        if (cachedLocal) {
-            try { allLatenessRecords = JSON.parse(cachedLocal); } catch(e){}
-        }
+        if (setH) setH.value = h || '07';
+        if (setM) setM.value = m || '30';
 
+        const lapTgl = document.getElementById('laporan-tanggal');
+        if (lapTgl) lapTgl.textContent = getFormattedDateId();
+
+        // 1. Tampilkan cache dulu supaya aplikasi langsung siap
+        loadLocalCache();
+
+        // 2. Baru sinkron diam-diam ke server
         if (typeof Papa !== 'undefined') {
             fetchMasterDataCSV();
-            fetchLatenessHistory(false); // Ambil secara LIVE dari server
+            fetchLatenessHistory(false);
         } else {
             showErrorState("Sistem pembaca data gagal dimuat.");
         }
         setupEventListeners();
     });
 
+    function loadLocalCache() {
+        try {
+            const cachedMaster = localStorage.getItem(LS_MASTER);
+            if (cachedMaster) {
+                studentsData = JSON.parse(cachedMaster);
+                if (studentsData.length > 0) showMain();
+            }
+            const cachedLocal = localStorage.getItem(LS_REC);
+            if (cachedLocal) {
+                allLatenessRecords = JSON.parse(cachedLocal);
+                buildAccumulation();
+                renderTable();
+            }
+        } catch (e) { /* cache rusak, abaikan */ }
+    }
+
+    function showMain() {
+        const loader = document.getElementById('loading-indicator');
+        const mainContent = document.getElementById('main-content');
+        if (loader) loader.classList.add('hidden');
+        if (mainContent) mainContent.classList.remove('hidden');
+    }
+
     function setupEventListeners() {
         const arrH = document.getElementById('arr-h');
         const arrM = document.getElementById('arr-m');
-        if(arrH) arrH.addEventListener('input', updateLateMinutes);
-        if(arrM) arrM.addEventListener('input', updateLateMinutes);
-        
+        if (arrH) arrH.addEventListener('input', updateLateMinutes);
+        if (arrM) arrM.addEventListener('input', updateLateMinutes);
+
         const repSearch = document.getElementById('report-search');
-        if(repSearch) repSearch.addEventListener('input', renderTable);
-        
+        if (repSearch) repSearch.addEventListener('input', () => {
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(() => renderTable(), SEARCH_DELAY);
+        });
+
         const repFilter = document.getElementById('report-filter-type');
-        if(repFilter) {
+        if (repFilter) {
             repFilter.addEventListener('change', (e) => {
                 const datePicker = document.getElementById('report-date-picker');
-                if(e.target.value === 'date') {
+                if (e.target.value === 'date') {
                     datePicker.classList.remove('hidden');
-                    if(!datePicker.value) { 
+                    if (!datePicker.value) {
                         const d = new Date();
-                        datePicker.value = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+                        datePicker.value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
                     }
                 } else {
                     datePicker.classList.add('hidden');
@@ -414,228 +445,247 @@
                 renderTable();
             });
         }
-        
-        const repDatePick = document.getElementById('report-date-picker');
-        if(repDatePick) repDatePick.addEventListener('change', renderTable);
-        
-        const searchInput = document.getElementById('search-input');
-        const searchResults = document.getElementById('search-results');
-        const clearSearchBtn = document.getElementById('clear-search');
 
-        if(searchInput) {
+        const repDatePick = document.getElementById('report-date-picker');
+        if (repDatePick) repDatePick.addEventListener('change', () => renderTable());
+
+        const searchInput = document.getElementById('search-input');
+        const clearSearchBtn = document.getElementById('clear-search');
+        if (searchInput) {
             searchInput.addEventListener('input', (e) => {
-                const val = e.target.value.toLowerCase().trim();
-                searchResults.innerHTML = '';
-                if (val.length < 1) {
-                    searchResults.classList.add('hidden'); 
-                    if(clearSearchBtn) clearSearchBtn.classList.add('hidden'); 
-                    return;
-                }
-                if(clearSearchBtn) clearSearchBtn.classList.remove('hidden');
-                
-                const matches = studentsData.filter(s => {
-                    const name = s['Nama Siswa'] || s['NAMA SISWA'] || '';
-                    return name.toLowerCase().includes(val);
-                }).slice(0, 8);
-                
-                if (matches.length > 0) {
-                    searchResults.classList.remove('hidden');
-                    matches.forEach(s => {
-                        const sName = s['Nama Siswa'] || s['NAMA SISWA'] || 'Santri';
-                        const div = document.createElement('div');
-                        div.className = 'px-4 py-3 hover:bg-emerald-50 cursor-pointer transition-colors flex items-center gap-3';
-                        const photoSrc = extractPhotoUrl(s, sName);
-                        div.innerHTML = `
-                            <img src="${photoSrc}" class="w-10 h-10 rounded-full object-cover shrink-0 bg-slate-200 border border-slate-200" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(sName)}&background=10b981&color=fff&bold=true'">
-                            <div class="flex-1 min-w-0">
-                                <div class="font-extrabold text-slate-800 text-sm leading-none truncate">${toTitleCase(sName)}</div>
-                                <div class="text-[10px] font-medium text-slate-500 mt-1.5 flex flex-wrap gap-x-2 gap-y-1">
-                                    <span class="bg-emerald-100 text-emerald-800 px-1.5 rounded uppercase">TH: ${s['ROMBEL TAHFIZH'] || s['ROMBEL_TAHFIZH'] || '-'}</span>
-                                    <span class="bg-slate-100 text-slate-600 px-1.5 rounded uppercase">SD: ${s['KELAS SD'] || s['KELAS_SD'] || '-'}</span>
-                                </div>
-                            </div>
-                        `;
-                        div.onclick = () => selectStudent(s);
-                        searchResults.appendChild(div);
-                    });
-                } else {
-                    searchResults.classList.remove('hidden');
-                    searchResults.innerHTML = `<div class="px-4 py-6 text-center text-xs font-semibold text-slate-500">Santri tidak ditemukan</div>`;
-                }
+                clearTimeout(searchTimer);
+                const val = e.target.value;
+                searchTimer = setTimeout(() => renderSearchResults(val), SEARCH_DELAY);
             });
         }
-
-        if(clearSearchBtn) {
+        if (clearSearchBtn) {
             clearSearchBtn.addEventListener('click', () => {
-                searchInput.value = ''; 
-                searchResults.classList.add('hidden'); 
+                searchInput.value = '';
+                document.getElementById('search-results').classList.add('hidden');
                 clearSearchBtn.classList.add('hidden');
                 const selCard = document.getElementById('selected-student-card');
-                if(selCard) selCard.classList.add('hidden'); 
-                selectedStudent = null; 
+                if (selCard) selCard.classList.add('hidden');
+                selectedStudent = null;
                 searchInput.focus();
             });
         }
-        
+
+        // Satu pendengar untuk semua tombol hapus (bukan per baris)
+        const tbody = document.getElementById('report-tbody');
+        if (tbody) {
+            tbody.addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-del]');
+                if (!btn) return;
+                const rec = currentRows[Number(btn.dataset.del)];
+                if (rec) confirmDelete(rec.tanggal, rec.nama);
+            });
+        }
+
+        const btnMore = document.getElementById('btn-load-more');
+        if (btnMore) btnMore.addEventListener('click', () => renderTable(false));
+
         const btnSave = document.getElementById('btn-save');
-        if(btnSave) btnSave.addEventListener('click', saveLatenessRecord);
-        
+        if (btnSave) btnSave.addEventListener('click', saveLatenessRecord);
+
         const btnCopyWa = document.getElementById('btn-copy-wa');
-        if(btnCopyWa) btnCopyWa.addEventListener('click', copyReportToWA);
-        
+        if (btnCopyWa) btnCopyWa.addEventListener('click', copyReportToWA);
+
         const btnSaveSettings = document.getElementById('btn-save-settings');
-        if(btnSaveSettings) {
+        if (btnSaveSettings) {
             btnSaveSettings.addEventListener('click', () => {
                 const h = document.getElementById('set-h').value;
                 const m = document.getElementById('set-m').value;
                 jamMasukSetting = `${h}:${m}`;
-                localStorage.setItem('santri_jamMasuk', jamMasukSetting);
+                localStorage.setItem(LS_JAM, jamMasukSetting);
                 window.showToast('Pengaturan Waktu Tersimpan!');
             });
         }
     }
 
-    function fetchMasterDataCSV() {
-        Papa.parse(csvMasterUrl, {
-            download: true, header: true, skipEmptyLines: true,
-            complete: function(results) {
-                if(results.data && results.data.length > 0) {
-                    studentsData = results.data;
-                    const loader = document.getElementById('loading-indicator');
-                    const mainContent = document.getElementById('main-content');
-                    if(loader) loader.classList.add('hidden');
-                    if(mainContent) mainContent.classList.remove('hidden');
-                } else {
-                    showErrorState("Database Santri Utama Kosong.");
-                }
-            },
-            error: () => showErrorState("Gagal memuat Database Santri Utama.")
+    // ===== PENCARIAN NAMA =====
+    function renderSearchResults(raw) {
+        const searchResults = document.getElementById('search-results');
+        const clearSearchBtn = document.getElementById('clear-search');
+        if (!searchResults) return;
+
+        const val = String(raw || '').toLowerCase().trim();
+        searchResults.innerHTML = '';
+        if (val.length < 1) {
+            searchResults.classList.add('hidden');
+            if (clearSearchBtn) clearSearchBtn.classList.add('hidden');
+            return;
+        }
+        if (clearSearchBtn) clearSearchBtn.classList.remove('hidden');
+
+        const matches = [];
+        for (const s of studentsData) {
+            const name = s['Nama Siswa'] || s['NAMA SISWA'] || '';
+            if (name.toLowerCase().includes(val)) {
+                matches.push(s);
+                if (matches.length >= SEARCH_LIMIT) break;
+            }
+        }
+
+        if (matches.length === 0) {
+            searchResults.classList.remove('hidden');
+            searchResults.innerHTML = `<div class="px-4 py-6 text-center text-xs font-semibold text-slate-500">Santri tidak ditemukan</div>`;
+            return;
+        }
+
+        searchResults.innerHTML = matches.map((s, i) => {
+            const sName = s['Nama Siswa'] || s['NAMA SISWA'] || 'Santri';
+            const photoSrc = extractPhotoUrl(s, sName);
+            return `
+                <div class="px-4 py-3 hover:bg-emerald-50 cursor-pointer transition-colors flex items-center gap-3" data-pick="${i}">
+                    <img src="${esc(photoSrc)}" loading="lazy" class="w-10 h-10 rounded-full object-cover shrink-0 bg-slate-200 border border-slate-200" onerror="this.src='${avatarUrl(sName)}'">
+                    <div class="flex-1 min-w-0">
+                        <div class="font-extrabold text-slate-800 text-sm leading-none truncate">${esc(toTitleCase(sName))}</div>
+                        <div class="text-[10px] font-medium text-slate-500 mt-1.5 flex flex-wrap gap-x-2 gap-y-1">
+                            <span class="bg-emerald-100 text-emerald-800 px-1.5 rounded uppercase">TH: ${esc(s['ROMBEL TAHFIZH'] || s['ROMBEL_TAHFIZH'] || '-')}</span>
+                            <span class="bg-slate-100 text-slate-600 px-1.5 rounded uppercase">SD: ${esc(s['KELAS SD'] || s['KELAS_SD'] || '-')}</span>
+                        </div>
+                    </div>
+                </div>`;
+        }).join('');
+        searchResults.classList.remove('hidden');
+
+        searchResults.querySelectorAll('[data-pick]').forEach(el => {
+            el.addEventListener('click', () => selectStudent(matches[Number(el.dataset.pick)]));
         });
     }
 
-    // Mengambil riwayat langsung secara real-time ke Apps Script
-    function fetchLatenessHistory(isManualRefresh = false) {
-        if(isManualRefresh) {
-            const icon = document.getElementById('refresh-icon');
-            if(icon) icon.classList.add('animate-spin');
-        }
-
-        fetch(gasExecUrl + "?action=getLaporan")
-        .then(response => response.json())
-        .then(result => {
-            if (result.status === 'success' && result.data) {
-                allLatenessRecords = result.data; 
-                localStorage.setItem('santri_local_records', JSON.stringify(allLatenessRecords));
-                renderTable();
-                if(isManualRefresh) window.showToast("Data Berhasil Disinkronkan!");
-            }
-        })
-        .catch(err => {
-            const cached = localStorage.getItem('santri_local_records');
-            if (cached) allLatenessRecords = JSON.parse(cached);
-            renderTable();
-            if(isManualRefresh) window.showToast("Gagal Refresh: Menampilkan Data Lokal", "error");
-        })
-        .finally(() => {
-            if(isManualRefresh) {
-                const icon = document.getElementById('refresh-icon');
-                if(icon) icon.classList.remove('animate-spin');
-            }
+    // ===== DATA =====
+    function fetchMasterDataCSV() {
+        Papa.parse(csvMasterUrl, {
+            download: true, header: true, skipEmptyLines: true,
+            complete: function (results) {
+                if (results.data && results.data.length > 0) {
+                    studentsData = results.data;
+                    try { localStorage.setItem(LS_MASTER, JSON.stringify(studentsData)); } catch (e) { }
+                    showMain();
+                } else if (studentsData.length === 0) {
+                    showErrorState("Database Santri Utama Kosong.");
+                }
+            },
+            error: () => { if (studentsData.length === 0) showErrorState("Gagal memuat Database Santri Utama."); }
         });
+    }
+
+    function fetchLatenessHistory(isManualRefresh = false) {
+        if (isManualRefresh) {
+            const icon = document.getElementById('refresh-icon');
+            if (icon) icon.classList.add('animate-spin');
+        }
+        fetch(gasExecUrl + "?action=getLaporan")
+            .then(response => response.json())
+            .then(result => {
+                if (result.status === 'success' && result.data) {
+                    allLatenessRecords = result.data;
+                    try { localStorage.setItem(LS_REC, JSON.stringify(allLatenessRecords)); } catch (e) { }
+                    buildAccumulation();
+                    renderTable();
+                    if (isManualRefresh) window.showToast("Data Berhasil Disinkronkan!");
+                }
+            })
+            .catch(() => {
+                buildAccumulation();
+                renderTable();
+                if (isManualRefresh) window.showToast("Gagal Refresh: Menampilkan Data Lokal", "error");
+            })
+            .finally(() => {
+                if (isManualRefresh) {
+                    const icon = document.getElementById('refresh-icon');
+                    if (icon) icon.classList.remove('animate-spin');
+                }
+            });
     }
 
     function showErrorState(msg) {
         const loader = document.getElementById('loading-indicator');
-        if(loader) {
+        if (loader) {
             loader.innerHTML = `
                 <div class="text-red-500 text-center bg-red-50 p-6 rounded-2xl border border-red-200">
                     <i class="ph ph-warning-octagon text-5xl mb-2"></i><p class="font-bold mb-1">Koneksi Gagal</p>
-                    <p class="text-xs font-medium mb-4">${msg}</p>
+                    <p class="text-xs font-medium mb-4">${esc(msg)}</p>
                     <button onclick="location.reload()" class="bg-red-600 hover:bg-red-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-md">Muat Ulang Halaman</button>
-                </div>
-            `;
+                </div>`;
         }
     }
 
-    function getAkumulasiCount(namaSiswa) {
-        if(!allLatenessRecords || allLatenessRecords.length === 0) return 1;
-        return allLatenessRecords.filter(r => r.nama.toLowerCase() === namaSiswa.toLowerCase()).length;
-    }
-
+    // ===== TAB =====
     function switchTab(tabId) {
         ['tab-catat', 'tab-laporan', 'tab-pengaturan'].forEach(id => {
-            const el = document.getElementById('tab-' + id.split('-')[1]);
-            if(el) el.classList.add('hidden');
+            const el = document.getElementById(id);
+            if (el) el.classList.add('hidden');
         });
         ['nav-catat', 'nav-laporan', 'nav-pengaturan'].forEach(id => {
             const navEl = document.getElementById(id);
-            if(navEl) navEl.className = "flex-1 py-3 text-sm font-bold rounded-xl text-slate-500 hover:bg-emerald-50 hover:text-emerald-700 transition-all duration-300 flex items-center justify-center gap-2 transform active:scale-95";
+            if (navEl) navEl.className = "flex-1 py-3 text-sm font-bold rounded-xl text-slate-500 hover:bg-emerald-50 hover:text-emerald-700 transition-all duration-300 flex items-center justify-center gap-2 transform active:scale-95";
         });
-        
+
         const activeTab = document.getElementById('tab-' + tabId);
         const activeNav = document.getElementById('nav-' + tabId);
-        if(activeTab) activeTab.classList.remove('hidden');
-        if(activeNav) activeNav.className = "flex-1 py-3 text-sm font-bold rounded-xl bg-emerald-600 text-white shadow-md transition-all duration-300 flex items-center justify-center gap-2 transform active:scale-95";
-        
+        if (activeTab) activeTab.classList.remove('hidden');
+        if (activeNav) activeNav.className = "flex-1 py-3 text-sm font-bold rounded-xl bg-emerald-600 text-white shadow-md transition-all duration-300 flex items-center justify-center gap-2 transform active:scale-95";
+
         if (tabId === 'laporan') renderTable();
     }
 
+    // ===== PILIH SANTRI =====
     function selectStudent(s) {
         selectedStudent = s;
         const sName = s['Nama Siswa'] || s['NAMA SISWA'] || '-';
         const searchInput = document.getElementById('search-input');
         const searchResults = document.getElementById('search-results');
-        if(searchInput) searchInput.value = toTitleCase(sName);
-        if(searchResults) searchResults.classList.add('hidden');
-        
+        if (searchInput) searchInput.value = toTitleCase(sName);
+        if (searchResults) searchResults.classList.add('hidden');
+
         const photoEl = document.getElementById('sel-foto');
-        const resolvedPhotoUrl = extractPhotoUrl(s, sName);
-        if(photoEl) {
-            photoEl.src = resolvedPhotoUrl;
-            photoEl.onerror = () => { photoEl.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(sName)}&background=10b981&color=fff&bold=true`; };
+        if (photoEl) {
+            photoEl.src = extractPhotoUrl(s, sName);
+            photoEl.onerror = () => { photoEl.src = avatarUrl(sName); };
         }
-        
-        const setEl = (id, val) => { const el = document.getElementById(id); if(el) el.textContent = val; };
+
+        const setEl = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
         setEl('sel-nama', sName);
         setEl('sel-kelas-tahfizh', s['ROMBEL TAHFIZH'] || s['ROMBEL_TAHFIZH'] || '-');
         setEl('sel-wali-tahfizh', s['WALI KELAS TAHFIZH'] || s['WALI_KELAS_TAHFIZH'] || '-');
         setEl('sel-kelas-sd', s['KELAS SD'] || s['KELAS_SD'] || '-');
         setEl('sel-wali-sd', s['WALI KELAS SD'] || s['WALI_KELAS_SD'] || '-');
-        
+
         const selCard = document.getElementById('selected-student-card');
-        if(selCard) selCard.classList.remove('hidden');
-        
-        // OTOMATISASI JAM
+        if (selCard) selCard.classList.remove('hidden');
+
         const now = new Date();
         const arrH = document.getElementById('arr-h');
         const arrM = document.getElementById('arr-m');
-        if(arrH) arrH.value = String(now.getHours()).padStart(2, '0');
-        if(arrM) arrM.value = String(now.getMinutes()).padStart(2, '0');
+        if (arrH) arrH.value = String(now.getHours()).padStart(2, '0');
+        if (arrM) arrM.value = String(now.getMinutes()).padStart(2, '0');
         updateLateMinutes();
     }
 
     function updateLateMinutes() {
         const arrH = parseInt(document.getElementById('arr-h')?.value);
         const arrM = parseInt(document.getElementById('arr-m')?.value);
-        
-        if(!isNaN(arrH) && !isNaN(arrM)) {
+        if (!isNaN(arrH) && !isNaN(arrM)) {
             const [schH, schM] = jamMasukSetting.split(':').map(Number);
-            let diff = (arrH * 60 + arrM) - (schH * 60 + schM);
+            const diff = (arrH * 60 + arrM) - (schH * 60 + schM);
             const lateInput = document.getElementById('late-minutes');
-            if(lateInput) lateInput.value = diff > 0 ? diff : 0;
+            if (lateInput) lateInput.value = diff > 0 ? diff : 0;
         }
     }
 
+    // ===== SIMPAN =====
     function saveLatenessRecord() {
         if (!selectedStudent) return;
-        
+
         const arrH = document.getElementById('arr-h')?.value || '00';
         const arrM = document.getElementById('arr-m')?.value || '00';
         const menitTerlambat = document.getElementById('late-minutes')?.value || '0';
-        
+
         const now = new Date();
-        const tanggalWaktu = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()} ${String(arrH).padStart(2,'0')}:${String(arrM).padStart(2,'0')}`;
-        
+        const tanggalWaktu = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()} ${String(arrH).padStart(2, '0')}:${String(arrM).padStart(2, '0')}`;
+
         const sName = selectedStudent['Nama Siswa'] || selectedStudent['NAMA SISWA'] || '-';
         const payload = {
             action: 'add',
@@ -651,136 +701,143 @@
         const overlay = document.getElementById('saving-overlay');
         const progressBar = document.getElementById('progress-bar');
         const progressText = document.getElementById('progress-text');
-        
-        if(overlay) { overlay.classList.remove('hidden'); overlay.classList.add('flex'); }
-        
+
+        if (overlay) { overlay.classList.remove('hidden'); overlay.classList.add('flex'); }
+
         let progress = 0;
         const progressInterval = setInterval(() => {
             progress += 30;
             if (progress > 90) progress = 90;
-            if(progressBar) progressBar.style.width = progress + '%';
-            if(progressText) progressText.textContent = progress + '%';
+            if (progressBar) progressBar.style.width = progress + '%';
+            if (progressText) progressText.textContent = progress + '%';
         }, 50);
 
-        // Langsung Tampilkan Ke Layar Lokal (Instan View)
-        const newRecord = { ...payload };
-        allLatenessRecords.unshift(newRecord);
-        localStorage.setItem('santri_local_records', JSON.stringify(allLatenessRecords));
+        // Tampilkan instan di layar, hitung ulang akumulasi sekali saja
+        allLatenessRecords.unshift({ ...payload });
+        try { localStorage.setItem(LS_REC, JSON.stringify(allLatenessRecords)); } catch (e) { }
+        buildAccumulation();
         renderTable();
 
-        // Kirim diam-diam di background
         fetch(gasExecUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(payload)
-        }).catch(err => console.log("Sync terkirim"));
+        }).catch(() => console.log("Sync terkirim"));
 
         setTimeout(() => {
             clearInterval(progressInterval);
-            if(progressBar) progressBar.style.width = '100%';
-            if(progressText) progressText.textContent = '100%';
-            
+            if (progressBar) progressBar.style.width = '100%';
+            if (progressText) progressText.textContent = '100%';
+
             setTimeout(() => {
-                if(overlay) { overlay.classList.add('hidden'); overlay.classList.remove('flex'); }
-                if(progressBar) progressBar.style.width = '0%';
-                
+                if (overlay) { overlay.classList.add('hidden'); overlay.classList.remove('flex'); }
+                if (progressBar) progressBar.style.width = '0%';
+
                 window.showToast('Berhasil Mencatat Keterlambatan!');
                 const selCard = document.getElementById('selected-student-card');
                 const searchInput = document.getElementById('search-input');
-                if(selCard) selCard.classList.add('hidden');
-                
-                if(searchInput) { 
-                    searchInput.value = ''; 
-                    searchInput.focus(); // Fokus lagi ke pencarian
+                if (selCard) selCard.classList.add('hidden');
+
+                if (searchInput) {
+                    searchInput.value = '';
+                    searchInput.focus();
                 }
                 selectedStudent = null;
-                // Guru tetap ada di tab pencatatan!
             }, 250);
         }, 300);
     }
 
-    function renderTable() {
-        const tbody = document.getElementById('report-tbody'); 
-        if(!tbody) return;
-        tbody.innerHTML = '';
-        
-        const searchTerm = document.getElementById('report-search')?.value.toLowerCase().trim() || '';
+    // ===== TABEL (dibatasi per halaman) =====
+    function renderTable(reset = true) {
+        const tbody = document.getElementById('report-tbody');
+        if (!tbody) return;
+        if (reset) visibleCount = PAGE_SIZE;
+
+        const searchTerm = (document.getElementById('report-search')?.value || '').toLowerCase().trim();
         const filterType = document.getElementById('report-filter-type')?.value || 'today';
         const todayDateStr = getFormattedDateOnly();
-        
-        let filteredData = allLatenessRecords || [];
+        const lapTgl = document.getElementById('laporan-tanggal');
 
-        if(filterType === 'today') {
+        let filteredData = allLatenessRecords || [];
+        if (filterType === 'today') {
             filteredData = filteredData.filter(r => r.tanggal && r.tanggal.startsWith(todayDateStr));
-            const lapTgl = document.getElementById('laporan-tanggal');
-            if(lapTgl) lapTgl.textContent = getFormattedDateId();
-        } else if(filterType === 'date') {
-            const dateVal = document.getElementById('report-date-picker')?.value; 
-            if(dateVal) {
+            if (lapTgl) lapTgl.textContent = getFormattedDateId();
+        } else if (filterType === 'date') {
+            const dateVal = document.getElementById('report-date-picker')?.value;
+            if (dateVal) {
                 const [y, m, d] = dateVal.split('-');
-                const targetDateStr = `${d}/${m}/${y}`; 
+                const targetDateStr = `${d}/${m}/${y}`;
                 filteredData = filteredData.filter(r => r.tanggal && r.tanggal.startsWith(targetDateStr));
-                const lapTgl = document.getElementById('laporan-tanggal');
-                if(lapTgl) lapTgl.textContent = `Tanggal: ${targetDateStr}`;
+                if (lapTgl) lapTgl.textContent = `Tanggal: ${targetDateStr}`;
             }
         } else {
-            const lapTgl = document.getElementById('laporan-tanggal');
-            if(lapTgl) lapTgl.textContent = "Semua Rekam Jejak Keterlambatan";
+            if (lapTgl) lapTgl.textContent = "Semua Rekam Jejak Keterlambatan";
         }
-
-        if(searchTerm) {
+        if (searchTerm) {
             filteredData = filteredData.filter(r => r.nama && r.nama.toLowerCase().includes(searchTerm));
         }
-        
-        const sorted = [...filteredData].sort((a, b) => b.menit_terlambat - a.menit_terlambat);
-        
-        if (sorted.length === 0) {
+
+        currentRows = filteredData.slice().sort((a, b) => b.menit_terlambat - a.menit_terlambat);
+
+        if (currentRows.length === 0) {
             tbody.innerHTML = `<tr><td colspan="5" class="py-12 text-center text-slate-400 font-bold bg-slate-50/50">Belum ada rekam data keterlambatan.</td></tr>`;
+            updateLoadMore(0);
             return;
         }
-        
-        sorted.forEach((rec, idx) => {
+
+        const slice = currentRows.slice(0, visibleCount);
+        tbody.innerHTML = slice.map((rec, idx) => {
             const totalAkumulasi = getAkumulasiCount(rec.nama);
             const tglBagus = rec.tanggal.length > 10 ? rec.tanggal.replace(' ', ' | ') : rec.tanggal;
-
-            tbody.innerHTML += `
+            return `
                 <tr class="hover:bg-emerald-50 transition-colors">
                     <td class="py-3 px-3 text-center font-extrabold text-slate-400 text-xs">${idx + 1}.</td>
                     <td class="py-3 px-3">
-                        <div class="font-extrabold text-slate-800 text-xs truncate max-w-[150px] uppercase">${rec.nama}</div>
+                        <div class="font-extrabold text-slate-800 text-xs truncate max-w-[150px] uppercase">${esc(rec.nama)}</div>
                         <div class="text-[9px] font-semibold text-slate-500 mt-0.5">
-                            SD: ${rec.kelas_sd} | TH: ${rec.kelas_tahfizh}
+                            SD: ${esc(rec.kelas_sd)} | TH: ${esc(rec.kelas_tahfizh)}
                         </div>
                     </td>
                     <td class="py-3 px-3 text-center">
-                        <div class="text-emerald-600 font-bold text-[10px] tracking-wider mb-1">${tglBagus}</div>
-                        <span class="inline-block px-1.5 py-0.5 bg-red-100 text-red-700 font-extrabold rounded-md text-[9px]">${rec.menit_terlambat} Mnt</span>
+                        <div class="text-emerald-600 font-bold text-[10px] tracking-wider mb-1">${esc(tglBagus)}</div>
+                        <span class="inline-block px-1.5 py-0.5 bg-red-100 text-red-700 font-extrabold rounded-md text-[9px]">${esc(rec.menit_terlambat)} Mnt</span>
                     </td>
                     <td class="py-3 px-3 text-center font-bold text-emerald-600 text-[10px]">${totalAkumulasi} Kali</td>
                     <td class="py-3 px-3 text-center">
-                        <button onclick="confirmDelete('${rec.tanggal}', '${rec.nama}')" class="text-red-400 hover:text-red-600 bg-red-50 hover:bg-red-100 p-2 rounded-lg transition-colors shadow-sm">
+                        <button data-del="${idx}" class="text-red-400 hover:text-red-600 bg-red-50 hover:bg-red-100 p-2 rounded-lg transition-colors shadow-sm">
                             <i class="ph ph-trash text-lg"></i>
                         </button>
                     </td>
-                </tr>
-            `;
-        });
+                </tr>`;
+        }).join('');
+
+        updateLoadMore(currentRows.length);
     }
 
+    function updateLoadMore(total) {
+        const wrap = document.getElementById('load-more-wrap');
+        const info = document.getElementById('load-more-info');
+        if (!wrap) return;
+        if (total > visibleCount) {
+            wrap.classList.remove('hidden');
+            if (info) info.textContent = `Menampilkan ${visibleCount} dari ${total} data`;
+        } else {
+            wrap.classList.add('hidden');
+        }
+    }
+
+    // ===== SALIN WA =====
     function copyReportToWA() {
         const todayDateStr = getFormattedDateOnly();
         const todayRecords = (allLatenessRecords || []).filter(r => r.tanggal && r.tanggal.startsWith(todayDateStr));
-
-        if(todayRecords.length === 0) { window.showToast('Data terlambat HARI INI masih kosong!', 'error'); return; }
-
+        if (todayRecords.length === 0) { window.showToast('Data terlambat HARI INI masih kosong!', 'error'); return; }
         const dateStr = getFormattedDateId();
         let msg = `Assalamualaikum warahmatullah wabarakatuh.\n\n`;
         msg += `Berikut kami sampaikan data santri SD International Tahfizh Quran yang terlambat pada hari ini *${dateStr}*, jumlah *${todayRecords.length} Santri*.\n\n`;
         msg += `Alhamdulillah, mari kita jadikan bahan evaluasi bersama agar kedisiplinan ananda semakin meningkat dan lebih baik lagi ke depannya. `;
         msg += `Jadwal masuk sekolah adalah pukul *${jamMasukSetting} WIB*.\n\n`;
-        
-        const sorted = [...todayRecords].sort((a, b) => b.menit_terlambat - a.menit_terlambat);
 
+        const sorted = [...todayRecords].sort((a, b) => b.menit_terlambat - a.menit_terlambat);
         sorted.forEach((rec, idx) => {
             const totalAkumulasi = getAkumulasiCount(rec.nama);
             msg += `${idx + 1}. *Nama Siswa: ${toTitleCase(rec.nama)}*\n`;
@@ -788,11 +845,11 @@
             msg += `   Kelas Tahfizh: ${toTitleCase(rec.kelas_tahfizh)} (${toTitleCase(rec.wali_tahfizh)})\n`;
             msg += `   Jumlah Terlambat: Keterlambatan ke-${totalAkumulasi} kalinya.\n\n`;
         });
-        
+
         msg += `Demikian informasi ini disampaikan agar dapat dimaklumi. `;
         msg += `Mari kita bimbing ananda agar senantiasa disiplin dan datang tepat waktu.\n\n`;
         msg += `Wassalamualaikum warahmatullah wabarakatuh.`;
-        
+
         if (navigator.clipboard && window.isSecureContext) {
             navigator.clipboard.writeText(msg).then(() => {
                 window.showToast('Teks Laporan WA Disalin!');
@@ -803,101 +860,99 @@
     }
 
     function fallbackCopyTextToClipboard(text) {
-        const textArea = document.createElement("textarea"); 
-        textArea.value = text; 
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
         textArea.style.position = "fixed";
         textArea.style.left = "-999999px";
-        document.body.appendChild(textArea); 
+        document.body.appendChild(textArea);
         textArea.focus();
         textArea.select();
-        try { 
-            document.execCommand('copy'); 
-            window.showToast('Teks Laporan WA Disalin!'); 
-        } catch (err) { 
-            window.showToast('Gagal menyalin otomatis', 'error'); 
+        try {
+            document.execCommand('copy');
+            window.showToast('Teks Laporan WA Disalin!');
+        } catch (err) {
+            window.showToast('Gagal menyalin otomatis', 'error');
         }
         document.body.removeChild(textArea);
     }
 
-    window.openPhotoModal = function(src) {
-        if(!src || src.includes('ui-avatars')) return; 
+    // ===== MODAL =====
+    window.openPhotoModal = function (src) {
+        if (!src || src.includes('ui-avatars')) return;
         const zoomImg = document.getElementById('zoomed-photo');
         const modal = document.getElementById('photo-modal');
-        if(zoomImg) zoomImg.src = src;
-        if(modal) {
+        if (zoomImg) zoomImg.src = src;
+        if (modal) {
             modal.classList.remove('hidden'); modal.classList.add('flex');
             setTimeout(() => modal.classList.remove('opacity-0'), 10);
         }
     };
-    
-    window.closePhotoModal = function() {
+
+    window.closePhotoModal = function () {
         const modal = document.getElementById('photo-modal');
-        if(modal) {
+        if (modal) {
             modal.classList.add('opacity-0');
             setTimeout(() => { modal.classList.add('hidden'); modal.classList.remove('flex'); }, 300);
         }
     };
 
-    window.openInstallModal = function() {
-        const modal = document.getElementById('install-modal'); 
+    window.openInstallModal = function () {
+        const modal = document.getElementById('install-modal');
         const card = document.getElementById('install-card');
-        if(modal && card) {
+        if (modal && card) {
             modal.classList.remove('hidden'); modal.classList.add('flex');
             setTimeout(() => { modal.classList.remove('opacity-0'); card.classList.remove('translate-y-10'); }, 10);
         }
     };
 
-    window.closeInstallModal = function() {
-        const modal = document.getElementById('install-modal'); 
+    window.closeInstallModal = function () {
+        const modal = document.getElementById('install-modal');
         const card = document.getElementById('install-card');
-        if(modal && card) {
+        if (modal && card) {
             modal.classList.add('opacity-0'); card.classList.add('translate-y-10');
             setTimeout(() => { modal.classList.add('hidden'); modal.classList.remove('flex'); }, 300);
         }
     };
-    
-    // PEMBUKAAN JENDELA HAPUS
-    window.confirmDelete = function(tanggal, nama) {
+
+    window.confirmDelete = function (tanggal, nama) {
         recordToDelete = { tanggal, nama };
         const modal = document.getElementById('confirm-delete-modal');
         const card = document.getElementById('confirm-delete-card');
-        if(modal && card) {
+        if (modal && card) {
             modal.classList.remove('hidden'); modal.classList.add('flex');
             setTimeout(() => { modal.classList.remove('opacity-0'); card.classList.remove('scale-95'); }, 10);
         }
     };
 
-    window.cancelDelete = function() {
+    window.cancelDelete = function () {
         const modal = document.getElementById('confirm-delete-modal');
         const card = document.getElementById('confirm-delete-card');
-        if(modal && card) {
+        if (modal && card) {
             modal.classList.add('opacity-0'); card.classList.add('scale-95');
             setTimeout(() => { modal.classList.add('hidden'); modal.classList.remove('flex'); recordToDelete = null; }, 300);
         }
     };
 
-    // PROSES HAPUS YANG BENAR (Hanya hapus 1, bukan semua)
-    window.proceedDelete = function() {
-        if(!recordToDelete) return;
+    window.proceedDelete = function () {
+        if (!recordToDelete) return;
         const { tanggal, nama } = recordToDelete;
         cancelDelete();
-        
-        // Cari index HANYA 1 YANG COCOK
+
         const indexToRemove = allLatenessRecords.findIndex(r => r.tanggal === tanggal && r.nama === nama);
         if (indexToRemove !== -1) {
-            allLatenessRecords.splice(indexToRemove, 1); // Splice menghapus persis di baris itu
-            localStorage.setItem('santri_local_records', JSON.stringify(allLatenessRecords));
+            allLatenessRecords.splice(indexToRemove, 1);
+            try { localStorage.setItem(LS_REC, JSON.stringify(allLatenessRecords)); } catch (e) { }
+            buildAccumulation();
         }
-        
-        renderTable(); // Update tabel layar seketika
+
+        renderTable();
         window.showToast('Menghapus data...');
-        
-        // Perintahkan Database Menghapus Persis yang Diklik
+
         fetch(gasExecUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify({ action: 'delete', tanggal: tanggal, nama: nama })
-        }).catch(err => console.log('Proses Hapus Berjalan'));
+        }).catch(() => console.log('Proses Hapus Berjalan'));
     };
 </script>
 </body>
